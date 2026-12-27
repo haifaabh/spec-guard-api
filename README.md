@@ -12,7 +12,7 @@ A backend change renames `name` to `fullName`. The backend tests pass, but every
 
 ## Planned features
 
-- [ ] **CLI** with JSON and Markdown reports
+- [x] **CLI** with JSON and Markdown reports
 - [ ] **Web playground** that runs a sample comparison in one click, with no account
 - [ ] **GitHub Action** that fails a pull request on breaking changes
 - [ ] **Runtime validation** of API responses against their declared schemas
