@@ -24,6 +24,8 @@ npx spec-guard-api diff --base openapi-v1.yaml --head openapi-v2.yaml
 ```
 
 The command exits with a non-zero code when it finds a breaking change, so CI can stop the merge.
+<img width="959" height="438" alt="image" src="https://github.com/user-attachments/assets/920abfc5-9c61-44f4-9903-79a3b98abfb9" />
+
 
 ## Roadmap
 
