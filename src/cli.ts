@@ -8,12 +8,12 @@ if (!base || !head) {
   process.exit(2);
 }
 
-const output = execFileSync(
-  "docker",
-  ["run", "--rm", "-v", `${process.cwd()}:/work`, "-w", "/work",
-   "tufin/oasdiff", "breaking", "--format", "json", base, head],
-  { encoding: "utf8" },
-);
+const args = ["breaking", "--allow-external-refs=false", "--format", "json", base, head];
+const bin = process.env.OASDIFF_BIN;
+const output = bin
+  ? execFileSync(bin, args, { encoding: "utf8" })
+  : execFileSync("docker", ["run", "--rm", "-v", `${process.cwd()}:/work`, "-w", "/work",
+      "tufin/oasdiff:v1.18.1", ...args], { encoding: "utf8" });
 
 const findings = toFindings(output);
 

@@ -1,0 +1,25 @@
+name: spec-guard-api
+description: Fail a pull request that breaks your OpenAPI spec
+inputs:
+  spec:
+    description: Path to your OpenAPI file
+    default: openapi.yaml
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: 22
+    - shell: bash
+      run: |
+        cd "$GITHUB_ACTION_PATH"
+        npm ci
+        curl -sfL https://github.com/oasdiff/oasdiff/releases/download/v1.18.1/oasdiff_1.18.1_linux_amd64.tar.gz | tar xz -C "$RUNNER_TEMP" oasdiff
+    - shell: bash
+      env:
+        SPEC: ${{ inputs.spec }}
+        OASDIFF_BIN: ${{ runner.temp }}/oasdiff
+      run: |
+        git fetch --depth=1 origin "$GITHUB_BASE_REF"
+        git show "FETCH_HEAD:$SPEC" > "$RUNNER_TEMP/base.yaml"
+        "$GITHUB_ACTION_PATH/node_modules/.bin/tsx" "$GITHUB_ACTION_PATH/src/cli.ts" "$RUNNER_TEMP/base.yaml" "$SPEC" markdown | tee -a "$GITHUB_STEP_SUMMARY"
