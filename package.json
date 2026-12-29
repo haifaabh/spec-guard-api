@@ -18,5 +18,8 @@
     "@types/node": "^26.6.12",
     "tsx": "^4.23.16",
     "typescript": "^7.1.2"
+  },
+  "dependencies": {
+    "fastify": "^5.12.10"
   }
 }
