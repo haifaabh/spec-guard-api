@@ -1,0 +1,84 @@
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=IBM+Plex+Sans:wght@400;600&display=swap");
+
+:root {
+  color-scheme: light dark;
+  --page: #f3f6fa;
+  --panel: #ffffff;
+  --ink: #14233b;
+  --line: #c9d3e1;
+  --action: #2449d8;
+  --bad: #b3261e;
+  --good: #17704a;
+  --warn: #8a5a00;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #101a2b;
+    --panel: #17243a;
+    --ink: #e8eef8;
+    --line: #34476a;
+    --action: #5c7cf0;
+    --bad: #ff8a80;
+    --good: #6fd3a4;
+    --warn: #f0bd5a;
+  }
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 16px/1.5 "IBM Plex Sans", system-ui, sans-serif;
+}
+main { max-width: 1040px; margin: 0 auto; padding: 48px 20px; }
+h1 { margin: 0 0 8px; font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.15; }
+header p { margin: 0 0 32px; max-width: 60ch; }
+
+.specs { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+label { font-weight: 600; min-width: 0; }
+textarea {
+  display: block;
+  width: 100%;
+  height: 360px;
+  margin-top: 8px;
+  padding: 14px;
+  resize: vertical;
+  white-space: pre;
+  background: var(--panel);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font: 13px/1.6 "IBM Plex Mono", ui-monospace, monospace;
+}
+
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 20px 0 32px; }
+button {
+  padding: 11px 18px;
+  font: 600 1rem "IBM Plex Sans", system-ui, sans-serif;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  cursor: pointer;
+}
+button.primary { background: var(--action); border-color: var(--action); color: #fff; }
+button:disabled { opacity: 0.6; cursor: default; }
+:focus-visible { outline: 3px solid var(--action); outline-offset: 2px; }
+
+.verdict { margin: 0 0 16px; font-size: 1.35rem; font-weight: 600; }
+.bad { color: var(--bad); }
+.good { color: var(--good); }
+.warn { color: var(--warn); }
+
+ul { list-style: none; margin: 0; padding: 0; }
+li {
+  padding: 14px 16px;
+  margin-bottom: 8px;
+  background: var(--panel);
+  border-left: 5px solid var(--line);
+}
+li.error { border-left-color: var(--bad); }
+li.warning { border-left-color: var(--warn); }
+li strong { display: block; color: var(--ink); }
+li code { font: 13px "IBM Plex Mono", ui-monospace, monospace; }
