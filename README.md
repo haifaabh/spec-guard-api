@@ -2,6 +2,8 @@
 
 Catch breaking API changes before they reach production.
 
+**[Try the live demo](https://spec-guard-api.onrender.com/)**
+
 > **Status:** the CLI, web playground and GitHub Action work. Runtime validation is planned.
 
 ## The problem

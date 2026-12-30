@@ -11,7 +11,11 @@ import { toFindings } from "./findings.js";
 const run = promisify(execFile);
 const app = Fastify({ bodyLimit: 200_000, logger: true, trustProxy: "loopback,uniquelocal" });
 
-await app.register(rateLimit, { global: false });
+// Behind Render, req.ip is a changing proxy address. Cloudflare sends the visitor's in this header.
+await app.register(rateLimit, {
+  global: false,
+  keyGenerator: (req) => String(req.headers["cf-connecting-ip"] ?? req.ip),
+});
 await app.register(fastifyStatic, { root: join(process.cwd(), "web/dist") });
 
 app.get("/sample", async () => ({
